@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coaching Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --dark-blue: #2C3E50;
+      --dark-blue-light: #34495e;
+      --gold: #F39C12;
+      --gold-light: #f5a623;
+      --gold-pale: #fef9f0;
+      --white: #ffffff;
+      --bg: #f0f4f8;
+      --text-muted: #7f8c8d;
+      --border: #dce3ea;
+      --success: #27ae60;
+      --card-shadow: 0 8px 32px rgba(44, 62, 80, 0.12);
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 48px 40px 40px;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .header .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--dark-blue), var(--dark-blue-light));
+      border-radius: 50%;
+      margin-bottom: 18px;
+    }
+
+    .header .icon svg {
+      width: 30px;
+      height: 30px;
+      fill: var(--gold);
+    }
+
+    .header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ── Progress ── */
+    .progress-section {
+      margin-bottom: 32px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--dark-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .progress-percent {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .motivation {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 20px;
+      transition: opacity 0.3s ease;
+      text-align: center;
+    }
+
+    .motivation.highlight {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* ── Checklist ── */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.15s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+    }
+
+    .checklist-item.checked {
+      border-color: var(--success);
+      background: #eafaf1;
+    }
+
+    .checklist-item.pop {
+      animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Custom checkbox */
+    .checkbox {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s, background 0.25s;
+      background: var(--white);
+    }
+
+    .checklist-item.checked .checkbox {
+      border-color: var(--success);
+      background: var(--success);
+    }
+
+    .checkbox svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--white);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .checklist-item.checked .checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--dark-blue);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s;
+    }
+
+    .checklist-item.checked .step-number {
+      background: var(--success);
+    }
+
+    .step-text {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--dark-blue);
+      transition: color 0.25s;
+    }
+
+    .checklist-item.checked .step-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: #b2bec3;
+    }
+
+    /* ── Reset ── */
+    .reset-btn {
+      display: block;
+      margin: 28px auto 0;
+      padding: 9px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--dark-blue);
+      color: var(--dark-blue);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 20px 28px;
+      }
+      .header h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48
+          10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        <!-- star / award shape -->
+        <path d="M12 1.5l2.47 5 5.53.8-4 3.9.94 5.5L12 14.27
+          7.06 16.7l.94-5.5-4-3.9 5.53-.8z"/>
+      </svg>
+    </div>
+    <h1>Willkommen in deinem<br/>Coaching-Programm!</h1>
+    <p>Schließe alle Schritte ab, um optimal zu starten.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-label">Fortschritt</span>
+      <span class="progress-percent" id="percentLabel">0 %</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p class="motivation" id="motivationText">Starte jetzt deinen Onboarding-Prozess!</p>
+  </div>
+
+  <!-- Checklist -->
+  <div class="checklist" id="checklist">
+    <div class="checklist-item" data-index="0" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg></div>
+      <div class="step-number">1</div>
+      <span class="step-text">Willkommens-E-Mail gelesen</span>
+    </div>
+    <div class="checklist-item" data-index="1" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg></div>
+      <div class="step-number">2</div>
+      <span class="step-text">Zugang zur Coaching-Plattform getestet</span>
+    </div>
+    <div class="checklist-item" data-index="2" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg></div>
+      <div class="step-number">3</div>
+      <span class="step-text">Erstes Kennenlerngespräch gebucht</span>
+    </div>
+    <div class="checklist-item" data-index="3" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg></div>
+      <div class="step-number">4</div>
+      <span class="step-text">Persönliche Ziele definiert</span>
+    </div>
+    <div class="checklist-item" data-index="4" role="checkbox" aria-checked="false" tabindex="0">
+      <div class="checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1"/></svg></div>
+      <div class="step-number">5</div>
+      <span class="step-text">Erste Woche abgeschlossen</span>
+    </div>
+  </div>
+
+  <button class="reset-btn" id="resetBtn">Fortschritt zurücksetzen</button>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'coaching_onboarding_v1';
+  const TOTAL = 5;
+
+  const messages = [
+    'Starte jetzt deinen Onboarding-Prozess!',
+    'Guter Anfang – weiter so!',
+    'Du machst Fortschritte – bleib dran!',
+    'Mehr als die Hälfte geschafft – fantastisch!',
+    'Fast am Ziel – noch ein letzter Schritt!',
+    '🎉 Herzlichen Glückwunsch! Du hast das Onboarding abgeschlossen!'
+  ];
+
+  // Load state
+  let state = Array(TOTAL).fill(false);
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved) && saved.length === TOTAL) state = saved;
+  } catch (_) {}
+
+  const items = document.querySelectorAll('.checklist-item');
+  const bar   = document.getElementById('progressBar');
+  const pct   = document.getElementById('percentLabel');
+  const mot   = document.getElementById('motivationText');
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function render() {
+    const done = state.filter(Boolean).length;
+    const percent = Math.round((done / TOTAL) * 100);
+
+    bar.style.width = percent + '%';
+    pct.textContent = percent + ' %';
+
+    mot.textContent = messages[done];
+    mot.classList.toggle('highlight', done === TOTAL);
+
+    items.forEach((item, i) => {
+      const checked = state[i];
+      item.classList.toggle('checked', checked);
+      item.setAttribute('aria-checked', checked ? 'true' : 'false');
+    });
+  }
+
+  function toggle(index) {
+    state[index] = !state[index];
+    save();
+
+    const item = items[index];
+    item.classList.remove('pop');
+    // Force reflow to restart animation
+    void item.offsetWidth;
+    item.classList.add('pop');
+
+    render();
+  }
+
+  // Click handler
+  items.forEach(item => {
+    item.addEventListener('click', () => toggle(+item.dataset.index));
+    item.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggle(+item.dataset.index);
+      }
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state = Array(TOTAL).fill(false);
+    save();
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
